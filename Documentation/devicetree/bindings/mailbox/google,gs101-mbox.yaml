@@ -22,6 +22,7 @@ properties:
   compatible:
     enum:
       - google,gs101-mbox
+      - samsung,exynos7885-mbox
       - samsung,exynos850-mbox
 
   reg:
