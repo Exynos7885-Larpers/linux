@@ -241,6 +241,16 @@
 				      "dout_apm_bus";
 		};
 
+		ap2apm_mailbox: mailbox@11c40000 {
+			compatible = "samsung,exynos7885-mbox",
+				     "samsung,exynos850-mbox";
+			reg = <0x11c40000 0x1000>;
+			clocks = <&cmu_apm CLK_GOUT_MAILBOX_APM_AP_PCLK>;
+			clock-names = "pclk";
+			interrupts = <GIC_SPI 22 IRQ_TYPE_NONE>;
+			#mbox-cells = <0>;
+		};
+
 		cmu_core: clock-controller@12000000 {
 			compatible = "samsung,exynos7885-cmu-core";
 			reg = <0x12000000 0x8000>;
