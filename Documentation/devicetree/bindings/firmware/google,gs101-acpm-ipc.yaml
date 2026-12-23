@@ -22,7 +22,9 @@ description: |
 
 properties:
   compatible:
-    const: google,gs101-acpm-ipc
+    enum:
+      - google,gs101-acpm-ipc
+      - samsung,exynos7885-acpm-ipc
 
   "#clock-cells":
     const: 1
@@ -76,6 +78,16 @@ required:
   - "#clock-cells"
   - mboxes
   - shmem
+
+allOf:
+  - if:
+      properties:
+        compatible:
+          contains:
+            const: samsung,exynos7885-acpm-ipc
+    then:
+      properties:
+        pmic-2: false
 
 additionalProperties: false
 
